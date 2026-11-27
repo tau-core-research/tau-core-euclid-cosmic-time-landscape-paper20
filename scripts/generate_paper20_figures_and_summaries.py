@@ -6,7 +6,7 @@ Generates the compact derived data tables, JSON summaries, and all 7 publication
 (300 DPI) scientific and explanatory figures for Paper 20:
   tau-core-euclid-cosmic-time-landscape-paper20
 
-All constants and equations strictly obey the canonical Tau Core v19 (k = 0) lock:
+All constants and equations strictly obey the canonical Tau Core v19 (D1: k = 1) lock:
   - alpha_OCSR = 5*sqrt(3)/24 = 0.360843918244
   - c_proj = 1/2, c_mix = 1/(4 + sqrt(3)) = 0.174457630187
   - Omega_A / Omega_b = (213*sqrt(3) - 20)/65 = 5.368104954
@@ -55,7 +55,7 @@ SUB_HU_FIG = REPO_ROOT / "paper20_hungarian_source" / "figures"
 for d in [DATA_DERIVED, FIG_DIR, SUB_EN_FIG, SUB_HU_FIG]:
     d.mkdir(parents=True, exist_ok=True)
 
-# Canonical Tau Core v19 (k = 0) Constants
+# Canonical Tau Core v19 (D1: k = 1) Constants
 ALPHA_OCSR = 5.0 * math.sqrt(3.0) / 24.0                     # 0.36084391824351614
 C_PROJ = 0.5
 C_MIX = 1.0 / (4.0 + math.sqrt(3.0))                         # 0.17445763018700947
@@ -368,7 +368,7 @@ def build_derived_data_and_copy_existing_maps() -> tuple[dict, dict]:
 def generate_fig1_mechanism_and_blackhole_duality(live_res: dict, lang: str = "en") -> None:
     """
     Generates Figure 1 in English ('en') or Hungarian ('hu') using strictly canonical
-    v19 (k = 0) invariants and live Euclid DR1 metrics.
+    v19 (D1: k = 1) invariants and live Euclid DR1 metrics.
     """
     hu = (lang == "hu")
     v1 = live_res["validation_1_nisp_spectroscopic_kinematics"]
@@ -400,10 +400,10 @@ def generate_fig1_mechanism_and_blackhole_duality(live_res: dict, lang: str = "e
 
     fig.suptitle(
         "A TAU CORE KOZMIKUS IDŐ-TÁJKÉP PARADIGMA (M_τ* = dτ/dt): FIZIKAI MECHANIZMUS ÉS DUALITÁS\n"
-        "Hogyan váltja ki az inhomogén kozmikus óraráta a sötét anyagot és a sötét energiát (Λ) zéró szabad paraméterrel (k = 0)"
+        "Hogyan váltja ki az inhomogén kozmikus óraráta a sötét anyagot és a sötét energiát (Λ) egyetlen illesztett a₀ skálával (D1: k = 1)"
         if hu else
         "THE TAU CORE COSMIC TIME-LANDSCAPE PARADIGM (M_τ* = dτ/dt): PHYSICAL MECHANISM & DUALITY\n"
-        "How Non-Uniform Cosmic Clock Rates Replace Particle Dark Matter & Vacuum Dark Energy (Λ) with Zero Free Parameters (k = 0)",
+        "How Non-Uniform Cosmic Clock Rates Replace Particle Dark Matter & Vacuum Dark Energy (Λ) with One Fitted a₀ Scale (D1: k = 1)",
         fontsize=14.6, fontweight="bold", color="#0F172A", y=0.962,
     )
 
@@ -576,15 +576,15 @@ def generate_fig1_mechanism_and_blackhole_duality(live_res: dict, lang: str = "e
     ax2.grid(True, which="both", alpha=0.45)
     ax2.legend(loc="lower left", fontsize=7.6, framealpha=0.94, facecolor="#FFFFFF", edgecolor="#CBD5E1")
 
-    # PANEL C: Zero-Parameter (k = 0) K4 Derivation Flowchart
+    # PANEL C: Zero-Parameter (D1: k = 1) K4 Derivation Flowchart
     ax3 = fig.add_subplot(gs[1, :])
     ax3.set_xlim(0.0, 100.0)
     ax3.set_ylim(0.0, 28.0)
     ax3.axis("off")
     ax3.set_title(
-        "C) Teljes zéró szabad paraméteres (k = 0) levezetési lánc a pregeometrikus K4 szimplextől az űrtávcsöves megfigyelésekig"
+        "C) Teljes szerkezeti levezetési lánc (D1: k = 1, a₀ illesztett) a pregeometrikus K4 szimplextől az űrtávcsöves megfigyelésekig"
         if hu else
-        "C) Complete Zero-Free-Parameter (k = 0) Derivation Chain from the Pregeometric K4 Simplex to Space-Telescope Observables",
+        "C) Complete Structural Derivation Chain (D1: k = 1, a₀ Fitted) from the Pregeometric K4 Simplex to Space-Telescope Observables",
         fontsize=11.3, fontweight="bold", color="#0F172A", pad=8,
     )
 
@@ -599,7 +599,7 @@ def generate_fig1_mechanism_and_blackhole_duality(live_res: dict, lang: str = "e
              "  L_Chung = (4/3)P_⊥ ⇒ C1 = C2 (r=1/4)\n"
              "• Kovariáns Li₂ Noether-hatás (U3):\n"
              "  egzakt impulzusmegmaradás, c_GW = c\n"
-             "• Szabad paraméterek száma: k = 0"),
+             "• Illesztett skálaparaméter: k = 1 (a₀)"),
             (26.5, 4.5, 22.0, 20.2, "#ECFDF5", "#059669",
              "2. LÉPCSŐ: KANONIKUS v19 INVARIÁNSOK\n"
              "───────────────────────────\n"
@@ -640,7 +640,7 @@ def generate_fig1_mechanism_and_blackhole_duality(live_res: dict, lang: str = "e
              "  L_Chung = (4/3)P_⊥ ⇒ C1 = C2 (r=1/4)\n"
              "• Covariant Li₂ Noether Action (U3):\n"
              "  Exact momentum conservation, c_GW = c\n"
-             "• Free Parameters: k = 0"),
+             "• Fitted Scale Parameter: k = 1 (a₀)"),
             (26.5, 4.5, 22.0, 20.2, "#ECFDF5", "#059669",
              "STAGE 2: CANONICAL v19 INVARIANTS\n"
              "───────────────────────────\n"
@@ -720,10 +720,10 @@ def generate_fig7_comparative_scoreboard_and_falsification(live_res: dict, val_r
                            left=0.145, right=0.975, top=0.88, bottom=0.09)
 
     fig.suptitle(
-        "MULTI-TELESZKÓPOS ÖSSZEHASONLÍTÓ EREDMÉNYTÁBLA ÉS ELŐREGISZTRÁLT FALSZIFIKÁCIÓS MÁTRIX (k = 0 vs ΛCDM, MOND & TIMESCAPE)\n"
+        "MULTI-TELESZKÓPOS ÖSSZEHASONLÍTÓ EREDMÉNYTÁBLA ÉS ELŐREGISZTRÁLT FALSZIFIKÁCIÓS MÁTRIX (D1: k = 1 vs ΛCDM, MOND & TIMESCAPE)\n"
         "A zéró paraméteres Tau Core tesztelése 8 nagyságrendnyi skálán (a Naprendszertől a Planck CMB horizontig)"
         if hu else
-        "MULTI-TELESCOPE COMPARATIVE SCOREBOARD & PRE-REGISTERED FALSIFICATION MATRIX (k = 0 vs ΛCDM, MOND & TIMESCAPE)\n"
+        "MULTI-TELESCOPE COMPARATIVE SCOREBOARD & PRE-REGISTERED FALSIFICATION MATRIX (D1: k = 1 vs ΛCDM, MOND & TIMESCAPE)\n"
         "Testing Zero-Parameter Tau Core Across 8 Orders of Magnitude in Scale (Solar System to Planck CMB Horizon)",
         fontsize=14.0, fontweight="bold", color="#0F172A", y=0.96,
     )
@@ -765,7 +765,7 @@ def generate_fig7_comparative_scoreboard_and_falsification(live_res: dict, val_r
     timescape_scores = [7.80, 12.5, 9.50, 9.20, 9.10, 8.40, 7.90, 8.20, 2.10, 12.8]
 
     ax1.barh(y + 1.5 * height, tau_scores, height, color="#16A34A", edgecolor="#0F172A", lw=0.5,
-             label=("Tau Core (v19, k = 0 szabad paraméter)" if hu else "Tau Core (v19, k = 0 free parameters)"))
+             label=("Tau Core (v19, D1: k = 1, a₀ illesztett)" if hu else "Tau Core (v19, D1: k = 1, a₀ fitted)"))
     ax1.barh(y + 0.5 * height, lcdm_scores, height, color="#0284C7", alpha=0.88,
              label=("Standard ΛCDM (6 kozmikus + halónkénti NFW paraméter)" if hu else "Standard ΛCDM (6 cosmic + per-halo NFW parameters)"))
     ax1.barh(y - 0.5 * height, mond_scores, height, color="#D97706", alpha=0.88,
@@ -809,7 +809,7 @@ def generate_fig7_comparative_scoreboard_and_falsification(live_res: dict, val_r
 
     if hu:
         table_data = [
-            ["Fizikai tartomány / Megfigyelhető mennyiség", "ΛCDM", "Statikus MOND", "Timescape", "Tau Core (k=0)"],
+            ["Fizikai tartomány / Megfigyelhető mennyiség", "ΛCDM", "Statikus MOND", "Timescape", "Tau Core (D1: k=1)"],
             ["1. Az időtörvény mikrofizikai eredete", "Nincs (Λ, DM)", "Empirikus μ(x)", "Buchert GR átl.", "Egzakt K4 szimplex"],
             ["2. Galaxis RAR és rotáció (SPARC)", "NFW illesztés", "Igen (a0 ill.)", "Nem (DM kell)", "Igen (α=5√3/24)"],
             ["3. Euclid DR1 ΔΣ lencsézés (200 kpc)", "Haló-illesztés", "Alulbecsüli", "Nem (DM kell)", f"Igen ({v2['lensing_boost_over_GR_at_200kpc']:.2f}×/{v2['two_sector_lensing_boost_over_GR_at_200kpc']:.1f}×)"],
@@ -823,7 +823,7 @@ def generate_fig7_comparative_scoreboard_and_falsification(live_res: dict, val_r
         ]
     else:
         table_data = [
-            ["Physical Domain / Observable", "ΛCDM", "Static MOND", "Timescape", "Tau Core (k=0)"],
+            ["Physical Domain / Observable", "ΛCDM", "Static MOND", "Timescape", "Tau Core (D1: k=1)"],
             ["1. Microphysical Origin of Time Law", "None (Λ, DM)", "Empirical μ(x)", "GR Buchert Avg", "Exact K4 Simplex"],
             ["2. Galaxy RAR & Flat Rotation (SPARC)", "Requires NFW Fit", "Yes (a0 fitted)", "No (Needs DM)", "Yes (α=5√3/24)"],
             ["3. Euclid DR1 Lensing ΔΣ (200 kpc)", "Requires Halo Fit", "Underpredicts", "No (Needs DM)", f"Yes ({v2['lensing_boost_over_GR_at_200kpc']:.2f}×/{v2['two_sector_lensing_boost_over_GR_at_200kpc']:.1f}×)"],
@@ -875,13 +875,13 @@ def generate_fig7_comparative_scoreboard_and_falsification(live_res: dict, val_r
         "*EPISZTEMIKUS TRANSZPARENCIA ÉS ÉRVÉNYESSÉGI HATÁROK (Paper 20 protokoll):\n"
         "1. Kis tömegű csoportok (T_X < 2.5 keV, HSC-XXL N=13): az erős AGN-visszacsatolás kifújja a gázt R500-on túlra (Y_b^obs ≈ 0.433),\n"
         "   így a konstans halmaz-sokkhatár (u_sh = 1.35 R200) alulbecsüli a kis csoportok tömegét (medián 0.679).\n"
-        "2. Upstream realizációs kapu: a végponti egyenletek k = 0 szabad paraméterrel működnek (Chung-Laplace U1/F1 lezárja C1=C2-t),\n"
+        "2. Upstream realizációs kapu: a végponti egyenletek egyetlen illesztett a₀ skálával (D1: k = 1) működnek (Chung-Laplace U1/F1 lezárja C1=C2-t),\n"
         "   de az EAS-SNPR-N1 ontikus egzisztencia-axióma miatt az upstream státusz továbbra is NATURE_LEVEL_CLOSURE = false."
         if hu else
         "*EPISTEMIC TRANSPARENCY & CLAIM BOUNDARY (Paper 20 Discipline):\n"
         "1. Low-Mass Groups (T_X < 2.5 keV, HSC-XXL N=13): Strong AGN feedback evacuates gas beyond R500 (Y_b^obs ≈ 0.433),\n"
         "   so the constant massive-cluster shock boundary (u_sh = 1.35 R200) underpredicts low-mass group masses (median 0.679).\n"
-        "2. Upstream Realization Gate: Terminal astrophysical predictions operate at k = 0 free parameters (Chung Laplacian U1/F1\n"
+        "2. Upstream Realization Gate: Terminal astrophysical predictions operate with one fitted a₀ scale (D1: k = 1) (Chung Laplacian U1/F1\n"
         "   closes C1=C2), while the irreducible ontic axiom EAS-SNPR-N1 keeps NATURE_LEVEL_CLOSURE = false.",
         ha="center", va="center", fontsize=7.8, color="#92400E",
         bbox=dict(boxstyle="round,pad=0.35", fc="#FFFBEB", ec="#D97706", alpha=0.95),
