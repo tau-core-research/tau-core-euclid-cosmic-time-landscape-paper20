@@ -272,7 +272,7 @@
     ]
   },
   "validation_3_and_4_3d_time_landscape_tomography": {
-    "clock_potential_law": "Exact k=0 Cosmological Poisson + Galactic OCSR Clock Potential: Delta(dtau/dt) = -(1/2)*Omega_m(z)*(H(z)*R_env/c)^2*delta_g - V_Tau(R_eff,z)^2/c^2, R_env = clip(R_{5,com}/(1+z), 2.0, 45.0) Mpc",
+    "clock_potential_law": "D1 (k=1, a0^KH(0)-norm., x1.77 under D1) Cosmological Poisson + Galactic OCSR Clock Potential: Delta(dtau/dt) = -(1/2)*Omega_m(z)*(H(z)*R_env/c)^2*delta_g - V_Tau(R_eff,z)^2/c^2, R_env = clip(R_{5,com}/(1+z), 2.0, 45.0) Mpc",
     "n_total_mapped_objects": 5955,
     "n_mapped_galaxies": 5601,
     "n_mapped_quasar_tracers": 354,

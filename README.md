@@ -6,7 +6,15 @@
 
 ---
 
-## Main claim
+## 2026-11-23 scope reconciliation
+
+The Euclid sample supplies catalogue inputs, not resolved rotation curves
+or measured clock rates. Both tabulated speed columns and the binned
+Kodama–Hayward curve are model outputs. The minimum at 0.631556 is a
+flat dust–Lambda background calculation, not a dip measurement. This
+qualification supersedes stronger wording in the historical summary below.
+
+## Historical model summary
 
 This paper and reproducibility package construct the first data-driven **3D/4D Cosmic Time-Landscape Atlas ($M_\tau^\star = \mathrm{d}\tau/\mathrm{d}t(\mathbf{x}, z)$)** directly from **`18,983` live observational records** retrieved from the public **ESA Euclid DR1-Foundation (`2026`) Science Archive** (`eas.esac.esa.int/tap-server/tap/sync`, schema `dr1.*`: `11,383` VIS mosaic footprint tiles, `1,500` NISP emission-line spectra across `359` unique spectroscopic galaxies, `5,500` Wide + Deep + EDFN galaxies yielding `5,601` unique galaxies including `524` massive foreground lenses, and `600` NISP quasar records across `354` unique QSO cosmic-web tracers, totaling `5,955` unique 3D-mapped extragalactic objects across $0.064 \le z \le 5.475$), combined with multi-telescope benchmark catalogs (`Planck PR3`, `Euclid ERO Abell 2390`, `CLASH-20`, `X-COP-12`, `LoCuSS-41`, `CCCP-26`, `SPT-WTG-19`, `HSC-XXL-43`, `JWST+HST`, `JWST+ALMA`, `SLACS-70`, `TDCOSMO-7`, `SPARC-175`, `Gaia DR3`, and `NANOGrav 15-yr`).
 

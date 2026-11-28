@@ -45,7 +45,6 @@ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 WORKSPACE_ROOT = REPO_ROOT.parent
-ARTIFACT_DIR = Path("/Users/jolcsak/.gemini/antigravity/brain/a427c21d-9cd4-494e-9b77-f0a1253ad296")
 
 DATA_DERIVED = REPO_ROOT / "data" / "derived"
 FIG_DIR = REPO_ROOT / "figures"
@@ -95,8 +94,6 @@ def copy_en_figure(src_path: Path, fig_filename: str) -> None:
         dst = target_dir / fig_filename
         if src_path.resolve() != dst.resolve():
             shutil.copy2(src_path, dst)
-    if ARTIFACT_DIR.exists():
-        shutil.copy2(src_path, ARTIFACT_DIR / fig_filename)
 
 
 def copy_hu_figure(src_path: Path, fig_filename: str) -> None:
@@ -605,9 +602,9 @@ def generate_fig1_mechanism_and_blackhole_duality(live_res: dict, lang: str = "e
              "───────────────────────────\n"
              "• Egyszeresen számolt Schur-állandó:\n"
              f"  α_OCSR = 5√3 / 24 ≈ {ALPHA_OCSR:.6f}\n"
-             "• Horizont-gyorsulási skálák (z = 0):\n"
-             f"  a0^Kin(0) = {A0_KIN_Z0*1e10:.4f}×10⁻¹⁰ m/s²\n"
-             f"  a0^KH(0)  = {A0_KH_Z0*1e10:.4f}×10⁻¹⁰ m/s²\n"
+             "• Gyorsulási skála (D1: k = 1 illesztett):\n"
+             "  a₀ = (1,20 ± 0,02 ± 0,15)×10⁻¹⁰ m/s²\n"
+             f"  a0^KH(0) = {A0_KH_Z0*1e10:.4f}×10⁻¹⁰ (alak-norm., ×1,77)\n"
              "• Nemlokális kondenzátum-arány:\n"
              f"  Ω_A/Ω_b = (213√3-20)/65 = {OMEGA_A_OVER_B:.6f}"),
             (52.5, 4.5, 21.5, 20.2, "#F5F3FF", "#7C3AED",
@@ -646,9 +643,9 @@ def generate_fig1_mechanism_and_blackhole_duality(live_res: dict, lang: str = "e
              "───────────────────────────\n"
              "• Once-Counted Schur Reduction (OCSR):\n"
              f"  α_OCSR = 5√3 / 24 ≈ {ALPHA_OCSR:.6f}\n"
-             "• Present Horizon Acceleration Scales:\n"
-             f"  a0^Kin(0) = {A0_KIN_Z0*1e10:.4f} × 10⁻¹⁰ m/s²\n"
-             f"  a0^KH(0)  = {A0_KH_Z0*1e10:.4f} × 10⁻¹⁰ m/s²\n"
+             "• Acceleration Scale (D1: k = 1 fitted):\n"
+             "  a₀ = (1.20 ± 0.02 ± 0.15) × 10⁻¹⁰ m/s²\n"
+             f"  a0^KH(0) = {A0_KH_Z0*1e10:.4f}×10⁻¹⁰ (shape norm., ×1.77)\n"
              "• Non-Local Condensate Susceptibility:\n"
              f"  Ω_A/Ω_b = (213√3-20)/65 = {OMEGA_A_OVER_B:.6f}"),
             (52.5, 4.5, 21.5, 20.2, "#F5F3FF", "#7C3AED",
@@ -875,14 +872,14 @@ def generate_fig7_comparative_scoreboard_and_falsification(live_res: dict, val_r
         "*EPISZTEMIKUS TRANSZPARENCIA ÉS ÉRVÉNYESSÉGI HATÁROK (Paper 20 protokoll):\n"
         "1. Kis tömegű csoportok (T_X < 2.5 keV, HSC-XXL N=13): az erős AGN-visszacsatolás kifújja a gázt R500-on túlra (Y_b^obs ≈ 0.433),\n"
         "   így a konstans halmaz-sokkhatár (u_sh = 1.35 R200) alulbecsüli a kis csoportok tömegét (medián 0.679).\n"
-        "2. Upstream realizációs kapu: a végponti egyenletek egyetlen illesztett a₀ skálával (D1: k = 1) működnek (Chung-Laplace U1/F1 lezárja C1=C2-t),\n"
-        "   de az EAS-SNPR-N1 ontikus egzisztencia-axióma miatt az upstream státusz továbbra is NATURE_LEVEL_CLOSURE = false."
+        "2. Upstream realizációs kapu: a végponti egyenletek egyetlen illesztett a₀ skálával (D1: k = 1; a₀^KH(0)-norm. ×1,77) működnek,\n"
+        "   de a nyitott szülő-realizációs és kvantumgravitációs feltételek miatt továbbra is NATURE_LEVEL_CLOSURE = false."
         if hu else
         "*EPISTEMIC TRANSPARENCY & CLAIM BOUNDARY (Paper 20 Discipline):\n"
         "1. Low-Mass Groups (T_X < 2.5 keV, HSC-XXL N=13): Strong AGN feedback evacuates gas beyond R500 (Y_b^obs ≈ 0.433),\n"
         "   so the constant massive-cluster shock boundary (u_sh = 1.35 R200) underpredicts low-mass group masses (median 0.679).\n"
-        "2. Upstream Realization Gate: Terminal astrophysical predictions operate with one fitted a₀ scale (D1: k = 1) (Chung Laplacian U1/F1\n"
-        "   closes C1=C2), while the irreducible ontic axiom EAS-SNPR-N1 keeps NATURE_LEVEL_CLOSURE = false.",
+        "2. Upstream Realization Gate: Terminal astrophysical predictions operate with one fitted a₀ scale (D1: k = 1; a₀^KH(0)-norm. ×1.77),\n"
+        "   while open upstream parent-realization and continuum premises keep NATURE_LEVEL_CLOSURE = false.",
         ha="center", va="center", fontsize=7.8, color="#92400E",
         bbox=dict(boxstyle="round,pad=0.35", fc="#FFFBEB", ec="#D97706", alpha=0.95),
     )
